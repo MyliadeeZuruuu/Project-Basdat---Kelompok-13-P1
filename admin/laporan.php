@@ -1,0 +1,3 @@
+<?php require __DIR__ . "/../includes/bootstrap.php"; require __DIR__.'/../includes/laporan.php'; page_start('Laporan','admin','laporan'); ?>
+<div class="row g-3"><?php foreach (laporan_set($D) as $k=>[$t,$c,$r]): ?><div class="col-xl-6"><section class="fz-card h-100"><div class="fz-bar"><h2>(<?= $k ?>) <?= e($t) ?></h2><button type="button" class="btn btn-sm fz-ghost" onclick="window.print()" title="Cetak Laporan"><i class="bi bi-printer"></i></button></div><?php table_html($c,$r); ?></section></div><?php endforeach; ?></div>
+<?php page_end();
